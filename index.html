@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Pemesanan</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial;}
+body{background:#f5f6fa;}
+
+.container{
+  max-width:420px;
+  margin:auto;
+  padding:20px;
+}
+
+.header{
+  background:#2d4cc8;
+  color:#fff;
+  padding:16px;
+  border-radius:12px;
+  text-align:center;
+  margin-bottom:16px;
+}
+
+.countdown{
+  font-size:14px;
+  margin-top:6px;
+}
+
+.card{
+  background:#fff;
+  padding:16px;
+  border-radius:12px;
+  margin-bottom:12px;
+}
+
+label{
+  font-size:13px;
+  display:block;
+  margin-bottom:4px;
+}
+
+input{
+  width:100%;
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  margin-bottom:10px;
+}
+
+button{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:10px;
+  font-size:16px;
+  font-weight:bold;
+  background:#ccc;
+  color:#fff;
+  cursor:not-allowed;
+  transition:0.3s;
+}
+
+button.active{
+  background:#2d4cc8;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- HEADER + COUNTDOWN -->
+  <div class="header">
+    <h2>Data Pemesanan</h2>
+    <div class="countdown">
+      Sisa waktu: <span id="timer">10:00</span>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div class="card">
+    <label>Nama Lengkap</label>
+    <input type="text" id="nama">
+
+    <label>Nomor Identitas</label>
+    <input type="text" id="nik">
+
+    <label>E-mail</label>
+    <input type="email" id="email">
+
+    <label>No. Handphone</label>
+    <input type="tel" id="hp">
+
+    <label>Alamat Lengkap</label>
+    <input type="text" id="alamat">
+  </div>
+
+  <!-- BUTTON -->
+  <button id="btn" disabled onclick="goNext()">
+    Jenis Ticket
+  </button>
+
+</div>
+
+<script>
+// VALIDASI FORM
+const inputs = document.querySelectorAll("input");
+const btn = document.getElementById("btn");
+
+inputs.forEach(input => {
+  input.addEventListener("input", checkForm);
+});
+
+function checkForm(){
+  let valid = true;
+
+  inputs.forEach(i => {
+    if(i.value.trim() === "") valid = false;
+  });
+
+  if(valid){
+    btn.disabled = false;
+    btn.classList.add("active");
+  }else{
+    btn.disabled = true;
+    btn.classList.remove("active");
+  }
+}
+
+// REDIRECT
+function goNext(){
+  window.location.href = "https://isoplusrun.github.io/BESOKONSER/";
+}
+
+// COUNTDOWN 10 MENIT
+let time = 600;
+
+function startTimer(){
+  let minutes = Math.floor(time / 60);
+  let seconds = time % 60;
+
+  document.getElementById("timer").innerText =
+    `${minutes}:${seconds < 10 ? '0'+seconds : seconds}`;
+
+  if(time > 0){
+    time--;
+    setTimeout(startTimer, 1000);
+  }else{
+    alert("Waktu habis, silakan isi ulang!");
+    location.reload();
+  }
+}
+
+startTimer();
+</script>
+
+</body>
+</html>
